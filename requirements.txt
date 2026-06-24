@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+jinja2
+aiogram
+python-dotenv
+python-multipart

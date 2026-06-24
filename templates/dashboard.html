@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 50px; margin: 0; }
+        .content { max-width: 600px; text-align: center; background: #1e1e1e; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .btn { display: inline-block; padding: 12px 24px; background: #0088cc; color: white; text-decoration: none; border-radius: 6px; margin-top: 20px; font-weight: 500; transition: background 0.3s; }
+        .btn:hover { background: #006699; }
+        .locked { color: #ff4d4d; margin-bottom: 20px; }
+        .info { color: #4CAF50; margin-bottom: 20px; }
+        .logout { color: #aaa; text-decoration: none; display: inline-block; margin-top: 30px; }
+        .logout:hover { color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="content">
+        {% if has_access %}
+            <h1 class="info">Доступ разрешен</h1>
+            <h2>Привет, {{ user.first_name }}!</h2>
+            <p>Ваша подписка активна до: <strong>{{ user.subscription_end_date.strftime('%d.%m.%Y %H:%M') }} (UTC)</strong></p>
+            <p>Добро пожаловать в закрытую часть сайта. Здесь вы можете просматривать эксклюзивный контент, доступный только для подписчиков.</p>
+        {% else %}
+            <h1 class="locked">Доступ закрыт</h1>
+            <h2>Привет, {% if user %}{{ user.first_name }}{% else %}Гость{% endif %}!</h2>
+            <p>У вас нет активной подписки или срок её действия истек.</p>
+            <p>Перейдите в Telegram-бота и оформите подписку, чтобы получить доступ.</p>
+            <a href="https://t.me/{{ bot_username }}" class="btn">Оформить подписку в боте</a>
+        {% endif %}
+        <br>
+        <a href="/logout" class="logout">Выйти из аккаунта</a>
+    </div>
+</body>
+</html>

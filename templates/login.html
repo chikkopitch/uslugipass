@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #121212; color: #fff; margin: 0; }
+        .login-box { text-align: center; background: #1e1e1e; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { margin-bottom: 20px; font-weight: 500; }
+        p { margin-bottom: 30px; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Добро пожаловать</h1>
+        <p>Авторизуйтесь через Telegram для доступа к сайту</p>
+        <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="{{ bot_username }}" data-size="large" data-auth-url="/auth" data-request-access="write"></script>
+    </div>
+</body>
+</html>
